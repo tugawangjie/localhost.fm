@@ -1,0 +1,387 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 77;
+	"objects" = {
+		000000000000000000000001 /* products */ = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"sourceTree" = "<group>";
+			"children" = (
+				000000000000000000000003 /* appProduct */,
+				00000000000000000000000C /* unitProduct */,
+				000000000000000000000017 /* uiProduct */,
+			);
+		};
+		000000000000000000000002 /* root */ = {
+			"isa" = "PBXGroup";
+			"sourceTree" = "<group>";
+			"children" = (
+				000000000000000000000001 /* products */,
+				000000000000000000000004 /* appDir */,
+				00000000000000000000000D /* unitDir */,
+				000000000000000000000018 /* uiDir */,
+			);
+		};
+		000000000000000000000003 /* appProduct */ = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"path" = "LocalhostFM.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		000000000000000000000004 /* appDir */ = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "localhost.fm";
+			"sourceTree" = "<group>";
+		};
+		000000000000000000000005 /* appSources */ = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		000000000000000000000006 /* appFrameworks */ = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		000000000000000000000007 /* appResources */ = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		000000000000000000000008 /* appDebug */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "LocalhostFM";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "fm.localhost.app";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "localhost.fm";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = 1;
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+		};
+		000000000000000000000009 /* appRelease */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "LocalhostFM";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "fm.localhost.app";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "localhost.fm";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = 1;
+			};
+		};
+		00000000000000000000000A /* appList */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				000000000000000000000008 /* appDebug */,
+				000000000000000000000009 /* appRelease */,
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		00000000000000000000000B /* app */ = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = 00000000000000000000000A /* appList */;
+			"buildPhases" = (
+				000000000000000000000005 /* appSources */,
+				000000000000000000000006 /* appFrameworks */,
+				000000000000000000000007 /* appResources */,
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"fileSystemSynchronizedGroups" = (
+				000000000000000000000004 /* appDir */,
+			);
+			"name" = "LocalhostFM";
+			"productName" = "LocalhostFM";
+			"productReference" = 000000000000000000000003 /* appProduct */;
+			"productType" = "com.apple.product-type.application";
+		};
+		00000000000000000000000C /* unitProduct */ = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "LocalhostFMTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		00000000000000000000000D /* unitDir */ = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "localhost.fmTests";
+			"sourceTree" = "<group>";
+		};
+		00000000000000000000000E /* unitProxy */ = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = 000000000000000000000025 /* project */;
+			"proxyType" = 1;
+			"remoteGlobalIDString" = 00000000000000000000000B /* app */;
+			"remoteInfo" = "LocalhostFM";
+		};
+		00000000000000000000000F /* unitDep */ = {
+			"isa" = "PBXTargetDependency";
+			"target" = 00000000000000000000000B /* app */;
+			"targetProxy" = 00000000000000000000000E /* unitProxy */;
+		};
+		000000000000000000000010 /* unitSources */ = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		000000000000000000000011 /* unitFrameworks */ = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		000000000000000000000012 /* unitResources */ = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		000000000000000000000013 /* unitDebug */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "LocalhostFMTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "fm.localhost.app.tests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/LocalhostFM.app/LocalhostFM";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+		};
+		000000000000000000000014 /* unitRelease */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "LocalhostFMTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "fm.localhost.app.tests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/LocalhostFM.app/LocalhostFM";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+			};
+		};
+		000000000000000000000015 /* unitList */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				000000000000000000000013 /* unitDebug */,
+				000000000000000000000014 /* unitRelease */,
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		000000000000000000000016 /* unit */ = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = 000000000000000000000015 /* unitList */;
+			"buildPhases" = (
+				000000000000000000000010 /* unitSources */,
+				000000000000000000000011 /* unitFrameworks */,
+				000000000000000000000012 /* unitResources */,
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				00000000000000000000000F /* unitDep */,
+			);
+			"fileSystemSynchronizedGroups" = (
+				00000000000000000000000D /* unitDir */,
+			);
+			"name" = "LocalhostFMTests";
+			"productName" = "LocalhostFMTests";
+			"productReference" = 00000000000000000000000C /* unitProduct */;
+			"productType" = "com.apple.product-type.bundle.unit-test";
+		};
+		000000000000000000000017 /* uiProduct */ = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "LocalhostFMUITests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		000000000000000000000018 /* uiDir */ = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "localhost.fmUITests";
+			"sourceTree" = "<group>";
+		};
+		000000000000000000000019 /* uiProxy */ = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = 000000000000000000000025 /* project */;
+			"proxyType" = 1;
+			"remoteGlobalIDString" = 00000000000000000000000B /* app */;
+			"remoteInfo" = "LocalhostFM";
+		};
+		00000000000000000000001A /* uiDep */ = {
+			"isa" = "PBXTargetDependency";
+			"target" = 00000000000000000000000B /* app */;
+			"targetProxy" = 000000000000000000000019 /* uiProxy */;
+		};
+		00000000000000000000001B /* uiSources */ = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		00000000000000000000001C /* uiFrameworks */ = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		00000000000000000000001D /* uiResources */ = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		00000000000000000000001E /* uiDebug */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "LocalhostFMUITests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "fm.localhost.app.uitests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TEST_TARGET_NAME" = "LocalhostFM";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+		};
+		00000000000000000000001F /* uiRelease */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "LocalhostFMUITests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "fm.localhost.app.uitests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TEST_TARGET_NAME" = "LocalhostFM";
+			};
+		};
+		000000000000000000000020 /* uiList */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				00000000000000000000001E /* uiDebug */,
+				00000000000000000000001F /* uiRelease */,
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		000000000000000000000021 /* ui */ = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = 000000000000000000000020 /* uiList */;
+			"buildPhases" = (
+				00000000000000000000001B /* uiSources */,
+				00000000000000000000001C /* uiFrameworks */,
+				00000000000000000000001D /* uiResources */,
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				00000000000000000000001A /* uiDep */,
+			);
+			"fileSystemSynchronizedGroups" = (
+				000000000000000000000018 /* uiDir */,
+			);
+			"name" = "LocalhostFMUITests";
+			"productName" = "LocalhostFMUITests";
+			"productReference" = 000000000000000000000017 /* uiProduct */;
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+		};
+		000000000000000000000022 /* projectDebug */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ENABLE_TESTABILITY" = "YES";
+			};
+		};
+		000000000000000000000023 /* projectRelease */ = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+			};
+		};
+		000000000000000000000024 /* projectList */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				000000000000000000000022 /* projectDebug */,
+				000000000000000000000023 /* projectRelease */,
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		000000000000000000000025 /* project */ = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = 2640;
+				"TargetAttributes" = {
+					00000000000000000000000B /* app */ = {
+						"CreatedOnToolsVersion" = "26.4";
+					};
+					000000000000000000000016 /* unit */ = {
+						"TestTargetID" = 00000000000000000000000B /* app */;
+					};
+					000000000000000000000021 /* ui */ = {
+						"TestTargetID" = 00000000000000000000000B /* app */;
+					};
+				};
+			};
+			"buildConfigurationList" = 000000000000000000000024 /* projectList */;
+			"compatibilityVersion" = "Xcode 16.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = 000000000000000000000002 /* root */;
+			"productRefGroup" = 000000000000000000000001 /* products */;
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				00000000000000000000000B /* app */,
+				000000000000000000000016 /* unit */,
+				000000000000000000000021 /* ui */,
+			);
+		};
+	};
+	"rootObject" = 000000000000000000000025 /* project */;
+}
