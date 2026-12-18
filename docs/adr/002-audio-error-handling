@@ -1,0 +1,55 @@
+# ADR 002 — Audio Error Handling
+
+**Status:** Accepted  
+**Related Feature:** Feature 001 — Basic Audio Playback
+
+## Context
+
+MP3 files contain compressed audio data organized into small units called frames. An audio player decodes these frames to produce audible sound.
+
+A corrupted MP3 may contain valid frames at the beginning and damaged frames later in the file. Therefore, successfully opening an MP3 does not guarantee that the entire file can be played without errors.
+
+## Alternatives Considered
+
+### Pre-playback Validation
+
+Decode the entire audio file before initiating playback to detect decoding failures.
+
+- Detects certain audio corruption before playback begins.
+- Introduces additional computational overhead and playback startup latency.
+- Requires additional validation logic.
+
+### Runtime Error Handling
+
+Attempt to open and play the audio file, handling errors when they are detected during initialization or playback.
+
+- Reduces playback startup latency and computational overhead.
+- Leverages Apple's native `AVAudioPlayer` error-reporting mechanisms.
+- Allows partial playback before corruption is detected.
+
+## Decision
+
+Use runtime error handling through AVFoundation's `AVAudioPlayer` rather than full-file pre-playback validation.
+
+If opening or starting playback fails, or AVAudioPlayer reports a runtime failure, stop any active playback, log the failure, and enter Paused with Play enabled.
+Discard the failed player and its position.
+On the next user tap, attempt to open the bundled recording and play it from the beginning.
+Retry only in response to a user tap.
+
+## Rationale
+
+- **Responsiveness:** Prioritize faster playback startup by avoiding unnecessary full-file decoding.
+- **Simplicity:** Reduce implementation and maintenance complexity by leveraging Apple's existing error-handling APIs.
+- **Resource efficiency:** Avoid redundant audio decoding and unnecessary CPU usage.
+- **Controlled environment:** Feature 001 uses a known, bundled audio recording, reducing the likelihood of encountering corrupted files.
+- **Limited user scope:** The application is initially intended for personal use, where the developer is also the primary user. Partial playback before detecting an error is an acceptable trade-off.
+
+## Trade-offs
+
+- Corrupted audio may partially play before an error is detected.
+- Some forms of corruption may not trigger a decoding error.
+- Audio integrity is not guaranteed before playback begins.
+
+## Future Considerations
+
+Reevaluate this decision when music import or remote downloads are introduced. Audio validation could potentially occur during the import process rather than every time playback begins.
