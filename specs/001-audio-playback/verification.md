@@ -24,11 +24,14 @@
 The truncated MP3 fixture exercises malformed input rejection.
 The deterministic decode test invokes the AVAudioPlayer delegate entry point after real playback begins.
 A fixture that causes the decoder itself to report an error mid-playback remains unverified.
+The suite does not force an otherwise valid player to return false from play() or force audio-session activation to fail.
 
 ## Physical iPhone checklist
 
 Record the iPhone model, iOS version, app build, audio route, and result of each step.
 Install the build without launching it and run without the debugger attached.
+The original sample is a 10-second, synthesized mono MP3 with arpeggio cues at approximately 0, 4, and 8 seconds.
+It contains no external audio.
 
 - [ ] Enable airplane mode and turn Wi-Fi off before first launch.
 - [ ] Launch the app, confirm silence and exactly one enabled Play control, then tap Play and listen for the opening cue.
@@ -40,3 +43,28 @@ Install the build without launching it and run without the debugger attached.
 - [ ] Enable Silent mode and start playback in the foreground through the speaker.
 - [ ] While audio is playing, trigger an OS interruption such as an incoming phone call, end the interruption, and confirm playback remains paused until tapped.
 - [ ] If available, run the Debug missing-audio scenario and confirm each tap leaves a responsive, enabled Play control and logs a failure.
+
+## Build and test results
+
+- Xcode 26.4.1 built the Debug simulator app and the unsigned Release app for generic iOS.
+- The iPhone 17 Pro simulator reported iOS 26.4.1, build 23E254a.
+  All eight tests passed, including six hosted tests and two UI tests, with zero failures and no skips.
+- The Release app's Info.plist reported a minimum OS version of 17.0 and no background modes.
+  Its bundle contained the original sample and no test fixtures.
+- The simulator test log showed the expected playback failure log entries.
+  The integrated run initially reported a legacy headermap setting before the project fix landed.
+  The subsequent generic iOS build passed with the corrected setting.
+- No iOS 17 simulator runtime was installed.
+- A paired iPhone 15 running iOS 26.6.2 was visible.
+  Xcode's signed build failed because it had no account for the selected team and no matching provisioning profile for `fm.localhost.app`, including with provisioning updates enabled.
+  Installation and physical acceptance checks remain pending.
+
+```sh
+xcodebuild -project localhost.fm.xcodeproj -scheme LocalhostFM \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=latest' \
+  -parallel-testing-enabled NO test
+
+xcodebuild -project localhost.fm.xcodeproj -scheme LocalhostFM \
+  -configuration Release -destination 'generic/platform=iOS' \
+  CODE_SIGNING_ALLOWED=NO build
+```

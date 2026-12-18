@@ -8,13 +8,13 @@ The plan, [audio source research](research.md), and [native iOS ADR](../../docs/
 | --- | --- | --- | --- |
 | Done | Review the vision, specification, plan, research, ADRs and local environment. | Lead | |
 | Done | Record approval for foreground Silent mode playback, successful completion, retry from zero after failure and manual resume after interruption. | Lead | Review |
-| In progress | Create the native Xcode project, shared scheme, iOS 17 deployment target, and hosted unit and UI test targets. | Foundation | Review |
-| In progress | Create and bundle an original MP3 with distinguishable playback cues. | Foundation | Review |
-| In progress | Implement one main-actor controller with a single AVAudioPlayer, foreground audio session, pause/resume, completion, logging/retry, and interruption handling. | Playback | Review |
+| Done | Create the native Xcode project, shared scheme, iOS 17 deployment target, and hosted unit and UI test targets. | Foundation | Review |
+| Done | Create and bundle an original MP3 with distinguishable playback cues. | Foundation | Review |
+| Done | Implement one main-actor controller with a single AVAudioPlayer, foreground audio session, pause/resume, completion, logging/retry, and interruption handling. | Playback | Review |
 | Done | Provide one SwiftUI Play/Pause control bound to controller state. | Lead | Controller contract |
-| In progress | Add real playback and failure-path tests, UI tests, traceability, and the physical acceptance checklist. | Testing | Controller contract |
-| Pending | Integrate code, build for simulator and generic iOS, inspect production resources and capabilities, and execute the simulator suite. | Lead | Foundation, playback, UI, tests |
-| Pending | Verify on the developer's paired iPhone 15 and on an iOS 17 runtime when available. | Developer and lead | Build, signing, runtime availability |
+| Done | Add real playback and failure-path tests, UI tests, traceability, and the physical acceptance checklist. | Testing | Controller contract |
+| Done | Integrate code, build for simulator and generic iOS, inspect production resources and capabilities, and execute the simulator suite. | Lead | Foundation, playback, UI, tests |
+| Blocked | Verify on the developer's paired iPhone 15 and on an iOS 17 runtime when available. | Developer and lead | Build, signing, runtime availability |
 
 Foundation owns the Xcode project, scheme, app entry point, and app resource.
 Playback owns the playback controller and state.
@@ -28,3 +28,8 @@ Failure clears the player and logs the error, so the next tap creates a fresh pl
 
 Xcode 26.4.1 provides an iOS 26.4 simulator.
 The host lists a paired iPhone 15 running iOS 26.6.2 and has no iOS 17 simulator runtime.
+
+The simulator finished with eight passing tests.
+The unsigned generic iOS Release build passed.
+Physical testing is blocked by Xcode account and provisioning setup.
+See [verification results](verification.md) for commands, observed coverage, and remaining gaps.
