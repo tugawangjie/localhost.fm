@@ -11,7 +11,7 @@ final class PlaybackTests: XCTestCase {
 
         controller.togglePlayback()
         let player = try XCTUnwrap(controller.player)
-        defer { player.stop() }
+        defer { pauseIfPlaying(controller) }
         XCTAssertEqual(controller.state, .playing)
         XCTAssertTrue(player.isPlaying)
         XCTAssertLessThan(player.currentTime, 0.25)
@@ -36,7 +36,7 @@ final class PlaybackTests: XCTestCase {
         let controller = try makeController()
         controller.togglePlayback()
         let player = try XCTUnwrap(controller.player)
-        defer { player.stop() }
+        defer { pauseIfPlaying(controller) }
         player.currentTime = max(0, player.duration - 0.25)
         try await waitUntil { controller.state == .ready }
         XCTAssertFalse(player.isPlaying)
@@ -46,7 +46,6 @@ final class PlaybackTests: XCTestCase {
         controller.togglePlayback()
         XCTAssertEqual(controller.state, .playing)
         XCTAssertLessThan(try XCTUnwrap(controller.player).currentTime, 0.25)
-        controller.player?.stop()
     }
 
     @MainActor
@@ -54,7 +53,7 @@ final class PlaybackTests: XCTestCase {
         let controller = try makeController()
         controller.togglePlayback()
         let player = try XCTUnwrap(controller.player)
-        defer { player.stop() }
+        defer { pauseIfPlaying(controller) }
         for index in 0..<32 {
             controller.togglePlayback()
             XCTAssertTrue(controller.player === player)
@@ -90,7 +89,7 @@ final class PlaybackTests: XCTestCase {
         XCTAssertEqual(controller.state, .paused)
         try sampleData().write(to: retryURL)
         controller.togglePlayback()
-        defer { controller.player?.stop() }
+        defer { pauseIfPlaying(controller) }
         XCTAssertEqual(controller.state, .playing)
         XCTAssertLessThan(try XCTUnwrap(controller.player).currentTime, 0.25)
     }
@@ -119,7 +118,7 @@ final class PlaybackTests: XCTestCase {
 
             controller.togglePlayback()
             let replacement = try XCTUnwrap(controller.player)
-            defer { replacement.stop() }
+            defer { pauseIfPlaying(controller) }
             XCTAssertFalse(replacement === failedPlayer)
             XCTAssertLessThan(replacement.currentTime, 0.25)
             controller.audioPlayerDidFinishPlaying(failedPlayer, successfully: true)
@@ -134,7 +133,7 @@ final class PlaybackTests: XCTestCase {
         let controller = try makeController()
         controller.togglePlayback()
         let player = try XCTUnwrap(controller.player)
-        defer { player.stop() }
+        defer { pauseIfPlaying(controller) }
         try await waitUntil { player.currentTime > 0.25 }
 
         postInterruption(.began)
@@ -151,6 +150,13 @@ final class PlaybackTests: XCTestCase {
         XCTAssertTrue(controller.player === player)
         XCTAssertEqual(controller.state, .playing)
         XCTAssertGreaterThanOrEqual(player.currentTime, interruptedPosition - 0.02)
+    }
+
+    @MainActor
+    private func pauseIfPlaying(_ controller: PlaybackController) {
+        if controller.state == .playing {
+            controller.togglePlayback()
+        }
     }
 
     @MainActor
